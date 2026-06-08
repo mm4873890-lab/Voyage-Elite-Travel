@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage Elite — Luxury Travel Experiences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'outfit': ['Outfit', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'neon-blue': '#00d4ff',
+                        'neon-purple': '#b829dd',
+                        'neon-pink': '#ff2d95',
+                        'deep-navy': '#0a0e27',
+                        'midnight': '#070b1f',
+                        'glass': 'rgba(255, 255, 255, 0.08)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'gradient-shift': 'gradientShift 8s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(0, 212, 255, 0.3)' },
+                            '50%': { boxShadow: '0 0 40px rgba(0, 212, 255, 0.6)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        gradientShift: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #070b1f;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0e27;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00d4ff, #b829dd);
+            border-radius: 4px;
+        }
+
+        .glass-nav {
+            background: rgba(7, 11, 31, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.95) 0%, rgba(7, 11, 31, 0.85) 50%, rgba(184, 41, 221, 0.2) 100%);
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .mesh-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+
+        .mesh-orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #00d4ff, transparent 70%);
+            top: -10%;
+            left: -5%;
+            animation-delay: 0s;
+        }
+
+        .mesh-orb:nth-child(2) {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #b829dd, transparent 70%);
+            top: 40%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        .mesh-orb:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #ff2d95, transparent 70%);
+            bottom: -5%;
+            left: 30%;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #00d4ff 0%, #b829dd 50%, #ff2d95 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-blue {
+            background: linear-gradient(135deg, #00d4ff 0%, #0088ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0088ff);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-glow {
+            background: transparent;
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            color: #00d4ff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .travel-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .travel-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 212, 255, 0.15);
+        }
+
+        .travel-card .card-image {
+            transition: transform 0.6s ease;
+        }
+
+        .travel-card:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        .travel-card .card-overlay {
+            background: linear-gradient(to top, rgba(7, 11, 31, 0.95) 0%, rgba(7, 11, 31, 0.4) 50%, transparent 100%);
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #00d4ff, #b829dd, #ff2d95);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(0, 212, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(184, 41, 221, 0.15));
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(184, 41, 221, 0.3));
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #b829dd);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .star-filled { color: #fbbf24; }
+        .star-empty { color: rgba(255, 255, 255, 0.2); }
+
+        .price-tag {
+            background: linear-gradient(135deg, #ff2d95, #b829dd);
+        }
+
+        .footer-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-link:hover {
+            color: #00d4ff;
+            padding-left: 5px;
+        }
+
+        .social-icon {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, #00d4ff, #b829dd);
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), rgba(184, 41, 221, 0.3), transparent);
+        }
+
+        .counter-value {
+            background: linear-gradient(135deg, #00d4ff, #b829dd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #00d4ff, #0088ff);
+            transition: all 0.3s ease;
+        }
+
+        .book-btn:hover {
+            box-shadow: 0 5px 25px rgba(0, 212, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .hero-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00d4ff;
+            border-radius: 50%;
+            animation: particleFloat 15s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        .gradient-border {
+            position: relative;
+        }
+
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, #00d4ff, #b829dd, #ff2d95);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(0, 212, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.08);
+        }
+
+        .newsletter-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .stats-bg {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(184, 41, 221, 0.05));
+        }
+
+        .image-overlay-gradient {
+            background: linear-gradient(to top, rgba(7, 11, 31, 0.9) 0%, rgba(7, 11, 31, 0.3) 40%, transparent 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Pricing Card Styles */
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 25px 60px rgba(0, 212, 255, 0.12);
+        }
+
+        .pricing-card.popular {
+            border-color: rgba(0, 212, 255, 0.3);
+            background: rgba(0, 212, 255, 0.03);
+        }
+
+        .pricing-card.popular::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: linear-gradient(135deg, #00d4ff, #b829dd);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            letter-spacing: 1px;
+        }
+
+        .pricing-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .pricing-feature i {
+            color: #00d4ff;
+            font-size: 0.875rem;
+        }
+
+        .pricing-feature.not-included i {
+            color: #ef4444;
+        }
+
+        .pricing-feature.not-included {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .price-amount {
+            background: linear-gradient(135deg, #00d4ff, #b829dd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Facility Detail Card */
+        .facility-detail-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .facility-detail-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 212, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .facility-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(184, 41, 221, 0.15));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Review Carousel */
+        .review-carousel-container {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .review-track {
+            display: flex;
+            gap: 1.5rem;
+            transition: transform 0.5s ease;
+        }
+
+        .review-nav-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .review-nav-btn:hover {
+            background: linear-gradient(135deg, #00d4ff, #b829dd);
+            border-color: transparent;
+            transform: scale(1.1);
+        }
+
+        .review-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .review-dot.active {
+            background: linear-gradient(135deg, #00d4ff, #b829dd);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Shimmer */
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Toast */
+        .toast-notification {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, #00d4ff, #b829dd);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background Mesh -->
+    <div class="mesh-bg">
+        <div class="mesh-orb"></div>
+        <div class="mesh-orb"></div>
+        <div class="mesh-orb"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+                        <i class="fas fa-plane text-white text-lg"></i>
+                    </div>
+                    <span class="font-outfit font-bold text-2xl tracking-tight">
+                        Voyage<span class="text-gradient">Elite</span>
+                    </span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Home</a>
+                    <a href="#destinations" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Destinations</a>
+                    <a href="#facilities" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Facilities</a>
+                    <a href="#pricing" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Pricing</a>
+                    <a href="#reviews" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Reviews</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#pricing" class="hidden md:inline-flex btn-primary px-6 py-2.5 rounded-full text-sm font-semibold text-white">
+                        Book Now
+                    </a>
+                    <button id="mobile-toggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-midnight/98 backdrop-blur-xl z-50 border-l border-white/10 p-8">
+        <div class="flex justify-between items-center mb-10">
+            <span class="font-outfit font-bold text-xl">Menu</span>
+            <button id="mobile-close" class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 text-white hover:bg-white/10 transition-colors">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+        </div>
+        <div class="flex flex-col gap-6">
+            <a href="#home" class="mobile-link text-lg font-medium text-gray-300 hover:text-neon-blue transition-colors">Home</a>
+            <a href="#destinations" class="mobile-link text-lg font-medium text-gray-300 hover:text-neon-blue transition-colors">Destinations</a>
+            <a href="#facilities" class="mobile-link text-lg font-medium text-gray-300 hover:text-neon-blue transition-colors">Facilities</a>
+            <a href="#pricing" class="mobile-link text-lg font-medium text-gray-300 hover:text-neon-blue transition-colors">Pricing</a>
+            <a href="#reviews" class="mobile-link text-lg font-medium text-gray-300 hover:text-neon-blue transition-colors">Reviews</a>
+            <a href="#contact" class="mobile-link text-lg font-medium text-gray-300 hover:text-neon-blue transition-colors">Contact</a>
+            <a href="#pricing" class="btn-primary mt-4 px-6 py-3 rounded-full text-center text-sm font-semibold text-white">
+                Book Your Trip
+            </a>
+        </div>
+    </div>
+    <div id="mobile-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1920&q=80" alt="Tropical paradise" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+
+        <div class="absolute inset-0 z-10 overflow-hidden pointer-events-none" id="particles"></div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-8 animate-fade-in" style="animation-delay: 0.2s;">
+                <span class="w-2 h-2 rounded-full bg-neon-blue animate-pulse"></span>
+                <span class="text-sm font-medium text-gray-300">Explore 500+ Premium Destinations</span>
+            </div>
+
+            <h1 class="font-outfit font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-tight mb-6 animate-slide-up" style="animation-delay: 0.3s;">
+                Wander Beyond<br>
+                <span class="text-gradient">The Ordinary</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-lg sm:text-xl text-gray-400 mb-10 leading-relaxed animate-slide-up" style="animation-delay: 0.5s;">
+                Curated luxury travel experiences that transform the way you see the world. 
+                From hidden island paradises to breathtaking mountain retreats — your journey begins here.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style="animation-delay: 0.7s;">
+                <a href="#destinations" class="btn-primary px-8 py-4 rounded-full text-base font-bold text-white flex items-center gap-3">
+                    <span>Explore Plans</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#facilities" class="btn-glow px-8 py-4 rounded-full text-base font-bold flex items-center gap-3">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Our Facilities</span>
+                </a>
+            </div>
+
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto animate-slide-up" style="animation-delay: 0.9s;">
+                <div class="text-center">
+                    <div class="font-outfit font-bold text-3xl sm:text-4xl counter-value">500+</div>
+                    <div class="text-sm text-gray-500 mt-1">Destinations</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-outfit font-bold text-3xl sm:text-4xl counter-value">50K+</div>
+                    <div class="text-sm text-gray-500 mt-1">Happy Travelers</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-outfit font-bold text-3xl sm:text-4xl counter-value">4.9</div>
+                    <div class="text-sm text-gray-500 mt-1">Avg Rating</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-outfit font-bold text-3xl sm:text-4xl counter-value">24/7</div>
+                    <div class="text-sm text-gray-500 mt-1">Support</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+            <div class="w-8 h-12 rounded-full border-2 border-white/20 flex items-start justify-center p-2">
+                <div class="w-1.5 h-3 rounded-full bg-neon-blue animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="relative py-24 sm:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-neon-blue/10 border border-neon-blue/20 text-neon-blue text-sm font-semibold mb-4">
+                    Popular Destinations
+                </span>
+                <h2 class="font-outfit font-bold text-4xl sm:text-5xl md:text-6xl mb-6">
+                    Handpicked <span class="text-gradient">Travel Plans</span>
+                </h2>
+                <p class="max-w-2xl mx-auto text-gray-400 text-lg">
+                    Every destination is carefully selected and vetted by our travel experts to ensure an unforgettable experience.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="travel-card rounded-2xl reveal group cursor-pointer">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80" alt="Bali" class="card-image w-full h-full object-cover">
+                        <div class="card-overlay absolute inset-0"></div>
+                        <div class="absolute top-4 right-4 price-tag px-4 py-1.5 rounded-full text-white font-bold text-sm">
+                            $1,299
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center gap-1 mb-2">
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <span class="text-white/80 text-xs ml-1">(4.9)</span>
+                            </div>
+                            <h3 class="font-outfit font-bold text-2xl text-white">Bali, Indonesia</h3>
+                            <p class="text-gray-300 text-sm mt-1">7 Days • All-Inclusive</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Discover ancient temples, pristine beaches, and lush rice terraces. Includes luxury villa stay, private driver, and sunset dinner cruise.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-users text-neon-blue"></i>
+                                <span>12 spots left</span>
+                            </div>
+                            <button class="book-btn px-5 py-2 rounded-full text-white text-sm font-semibold flex items-center gap-2">
+                                Book Now <i class="fas fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="travel-card rounded-2xl reveal group cursor-pointer" style="transition-delay: 0.1s;">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=800&q=80" alt="Switzerland" class="card-image w-full h-full object-cover">
+                        <div class="card-overlay absolute inset-0"></div>
+                        <div class="absolute top-4 right-4 price-tag px-4 py-1.5 rounded-full text-white font-bold text-sm">
+                            $2,499
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center gap-1 mb-2">
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <span class="text-white/80 text-xs ml-1">(5.0)</span>
+                            </div>
+                            <h3 class="font-outfit font-bold text-2xl text-white">Swiss Alps</h3>
+                            <p class="text-gray-300 text-sm mt-1">10 Days • Premium</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Ski world-class slopes, ride scenic trains through snow-capped peaks, and unwind in luxury chalets with panoramic mountain views.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-users text-neon-blue"></i>
+                                <span>8 spots left</span>
+                            </div>
+                            <button class="book-btn px-5 py-2 rounded-full text-white text-sm font-semibold flex items-center gap-2">
+                                Book Now <i class="fas fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="travel-card rounded-2xl reveal group cursor-pointer" style="transition-delay: 0.2s;">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80" alt="Tokyo" class="card-image w-full h-full object-cover">
+                        <div class="card-overlay absolute inset-0"></div>
+                        <div class="absolute top-4 right-4 price-tag px-4 py-1.5 rounded-full text-white font-bold text-sm">
+                            $1,899
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center gap-1 mb-2">
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star-half-alt star-filled text-xs"></i>
+                                <span class="text-white/80 text-xs ml-1">(4.8)</span>
+                            </div>
+                            <h3 class="font-outfit font-bold text-2xl text-white">Tokyo, Japan</h3>
+                            <p class="text-gray-300 text-sm mt-1">8 Days • Cultural</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Immerse yourself in neon-lit streets, ancient shrines, and world-class cuisine. Includes bullet train pass and guided food tours.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-users text-neon-blue"></i>
+                                <span>15 spots left</span>
+                            </div>
+                            <button class="book-btn px-5 py-2 rounded-full text-white text-sm font-semibold flex items-center gap-2">
+                                Book Now <i class="fas fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="travel-card rounded-2xl reveal group cursor-pointer">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=800&q=80" alt="Santorini" class="card-image w-full h-full object-cover">
+                        <div class="card-overlay absolute inset-0"></div>
+                        <div class="absolute top-4 right-4 price-tag px-4 py-1.5 rounded-full text-white font-bold text-sm">
+                            $1,599
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center gap-1 mb-2">
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <span class="text-white/80 text-xs ml-1">(4.9)</span>
+                            </div>
+                            <h3 class="font-outfit font-bold text-2xl text-white">Santorini, Greece</h3>
+                            <p class="text-gray-300 text-sm mt-1">6 Days • Romantic</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            White-washed cliffs, azure waters, and legendary sunsets. Stay in a cliffside suite with private infinity pool and wine tasting.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-users text-neon-blue"></i>
+                                <span>6 spots left</span>
+                            </div>
+                            <button class="book-btn px-5 py-2 rounded-full text-white text-sm font-semibold flex items-center gap-2">
+                                Book Now <i class="fas fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="travel-card rounded-2xl reveal group cursor-pointer" style="transition-delay: 0.1s;">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80" alt="Maldives" class="card-image w-full h-full object-cover">
+                        <div class="card-overlay absolute inset-0"></div>
+                        <div class="absolute top-4 right-4 price-tag px-4 py-1.5 rounded-full text-white font-bold text-sm">
+                            $3,299
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center gap-1 mb-2">
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <span class="text-white/80 text-xs ml-1">(5.0)</span>
+                            </div>
+                            <h3 class="font-outfit font-bold text-2xl text-white">Maldives</h3>
+                            <p class="text-gray-300 text-sm mt-1">5 Days • Ultra-Luxury</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Overwater villa paradise with crystal-clear lagoons. Includes private butler, underwater dining, and seaplane transfers.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-users text-neon-blue"></i>
+                                <span>4 spots left</span>
+                            </div>
+                            <button class="book-btn px-5 py-2 rounded-full text-white text-sm font-semibold flex items-center gap-2">
+                                Book Now <i class="fas fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="travel-card rounded-2xl reveal group cursor-pointer" style="transition-delay: 0.2s;">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80" alt="Dubai" class="card-image w-full h-full object-cover">
+                        <div class="card-overlay absolute inset-0"></div>
+                        <div class="absolute top-4 right-4 price-tag px-4 py-1.5 rounded-full text-white font-bold text-sm">
+                            $1,799
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center gap-1 mb-2">
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star star-filled text-xs"></i>
+                                <i class="fas fa-star-half-alt star-filled text-xs"></i>
+                                <span class="text-white/80 text-xs ml-1">(4.7)</span>
+                            </div>
+                            <h3 class="font-outfit font-bold text-2xl text-white">Dubai, UAE</h3>
+                            <p class="text-gray-300 text-sm mt-1">6 Days • Modern</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Desert safaris, sky-high luxury, and futuristic architecture. Includes Burj Khalifa access, dhow cruise, and gold souk tour.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <i class="fas fa-users text-neon-blue"></i>
+                                <span>20 spots left</span>
+                            </div>
+                            <button class="book-btn px-5 py-2 rounded-full text-white text-sm font-semibold flex items-center gap-2">
+                                Book Now <i class="fas fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="#" class="inline-flex items-center gap-2 text-neon-blue font-semibold hover:gap-4 transition-all duration-300">
+                    View All Destinations <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Facilities Section (Expanded) -->
+    <section id="facilities" class="relative py-24 sm:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-neon-purple/10 border border-neon-purple/20 text-neon-purple text-sm font-semibold mb-4">
+                    World-Class Facilities
+                </span>
+                <h2 class="font-outfit font-bold text-4xl sm:text-5xl md:text-6xl mb-6">
+                    Premium <span class="text-gradient">Amenities</span>
+                </h2>
+                <p class="max-w-2xl mx-auto text-gray-400 text-lg">
+                    Every journey with Voyage Elite comes packed with premium facilities designed for comfort, safety, and unforgettable moments.
+                </p>
+            </div>
+
+            <!-- Main Facilities Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                <div class="feature-card rounded-2xl p-8 reveal">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-concierge-bell text-2xl text-neon-blue"></i>
+                    </div>
+                    <h3 class="font-outfit font-bold text-xl text-white mb-3">Personal Concierge</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Dedicated personal concierge available 24/7 to handle restaurant reservations, activity bookings, and special requests during your trip.
+                    </p>
+                </div>
+
+                <div class="feature-card rounded-2xl p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-spa text-2xl text-neon-purple"></i>
+                    </div>
+                    <h3 class="font-outfit font-bold text-xl text-white mb-3">Wellness & Spa Access</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Complimentary spa treatments, yoga sessions, and wellness packages at partner luxury resorts worldwide.
+                    </p>
+                </div>
+
+                <div class="feature-card rounded-2xl p-8 reveal" style="transition-delay: 0.2s;">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-utensils text-2xl text-neon-pink"></i>
+                    </div>
+                    <h3 class="font-outfit font-bold text-xl text-white mb-3">Gourmet Dining</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Exclusive access to Michelin-star restaurants, private chefs, and curated culinary experiences including wine tastings and cooking classes.
+                    </p>
+                </div>
+
+                <div class="feature-card rounded-2xl p-8 reveal">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shuttle-van text-2xl text-neon-blue"></i>
+                    </div>
+                    <h3 class="font-outfit font-bold text-xl text-white mb-3">Private Transfers</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Luxury airport transfers, private chauffeurs, helicopter rides, and yacht charters arranged seamlessly for every leg of your journey.
+                    </p>
+                </div>
+
+                <div class="feature-card rounded-2xl p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-camera-retro text-2xl text-neon-purple"></i>
+                    </div>
+                    <h3 class="font-outfit font-bold text-xl text-white mb-3">Professional Photography</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Complimentary professional photo shoots at iconic locations. Capture your memories with high-quality images and drone footage.
+                    </p>
+                </div>
+
+                <div class="feature-card rounded-2xl p-8 reveal" style="transition-delay: 0.2s;">
+                    <div class="feature-icon w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-wifi text-2xl text-neon-pink"></i>
+                    </div>
+                    <h3 class="font-outfit font-bold text-xl text-white mb-3">Global Connectivity</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Complimentary high-speed pocket WiFi, international SIM cards, and priority lounge access at major airports worldwide.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Detailed Facilities List -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal">
+                <div class="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-8">
+                    <h3 class="font-outfit font-bold text-2xl text-white mb-6 flex items-center gap-3">
+                        <i class="fas fa-hotel text-neon-blue"></i>
+                        Accommodation Facilities
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="facility-detail-card">
+                            <div class="flex items-start gap-4">
+                                <div class="facility-icon-box">
+                                    <i class="fas fa-bed text-neon-blue"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm mb-1">5-Star & Boutique Hotels</h4>
+                                    <p class="text-gray-400 text-xs leading-relaxed">Handpicked luxury properties with ocean views, private pools, and butler service.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="facility-detail-card">
+                            <div class="flex items-start gap-4">
+                                <div class="facility-icon-box">
+                                    <i class="fas fa-swimming-pool text-neon-purple"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm mb-1">Infinity Pools & Private Beaches</h4>
+                                    <p class="text-gray-400 text-xs leading-relaxed">Access to exclusive beach clubs, infinity pools, and private cabanas.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="facility-detail-card">
+                            <div class="flex items-start gap-4">
+                                <div class="facility-icon-box">
+                                    <i class="fas fa-dumbbell text-neon-pink"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm mb-1">Fitness Centers & Sports</h4>
+                                    <p class="text-gray-400 text-xs leading-relaxed">State-of-the-art gyms, tennis courts, golf courses, and water sports equipment.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="facility-detail-card">
+                            <div class="flex items-start gap-4">
+                                <div class="facility-icon-box">
+                                    <i class="fas fa-child text-neon-blue"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm mb-1">Kids Club & Babysitting</h4>
+                                    <p class="text-gray-400 text-xs leading-relaxed">Supervised kids clubs, babysitting services, and family-friendly activities.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-8">
+                    <h3 class="font-outfit font-bold text-2xl text-white mb-6 flex items-center gap-3">
+                        <i class="fas fa-plane-departure text-neon-purple"></i>
+                        Travel & Logistics
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="facility-detail-card">
+                            <div class="flex items-start gap-4">
+                                <div class="facility-icon-box">
+                                    <i class="fas fa-passport text-neon-blue"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm mb-1">Visa & Documentation Support</h4>
+                                    <p class="text-gray-400 text-xs leading-relaxed">Full visa assistance, document preparation, and fast-track immigration services.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="facility-detail-card">
+                            <div class="flex items-start gap-4">
+                                <div class="facility-icon-box">
+                                    <i class="fas fa-first-aid text-neon-purple"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm mb-1">Travel Insurance & Medical</h4>
+                                    <p class="text-gray-400 text-xs leading-relaxed">Comprehensive travel insurance with 24/7 telemedicine and emergency evacuation.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="facility-detail-card">
+                            <div class="flex items-start gap-4">
+                                <div class="facility-icon-box">
+                                    <i class="fas fa-suitcase text-neon-pink"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm mb-1">Luggage Handling & Storage</h4>
+                                    <p class="text-gray-400 text-xs leading-relaxed">Door-to-door luggage delivery, secure storage, and packing/unpacking services.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="facility-detail-card">
+                            <div class="flex items-start gap-4">
+                                <div class="facility-icon-box">
+                                    <i class="fas fa-language text-neon-blue"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm mb-1">Multi-Lingual Support</h4>
+                                    <p class="text-gray-400 text-xs leading-relaxed">Guides and concierge staff fluent in English, Spanish, French, Mandarin, and Arabic.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Pricing / Money Plans Section -->
+    <section id="pricing" class="relative py-24 sm:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-neon-pink/10 border border-neon-pink/20 text-neon-pink text-sm font-semibold mb-4">
+                    Flexible Plans
+                </span>
+                <h2 class="font-outfit font-bold text-4xl sm:text-5xl md:text-6xl mb-6">
+                    Choose Your <span class="text-gradient">Travel Plan</span>
+                </h2>
+                <p class="max-w-2xl mx-auto text-gray-400 text-lg">
+                    Transparent pricing with no hidden fees. Select the plan that matches your travel style and budget.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <!-- Explorer Plan -->
+                <div class="pricing-card rounded-2xl p-8 reveal">
+                    <div class="mb-6">
+                        <h3 class="font-outfit font-bold text-xl text-white mb-2">Explorer</h3>
+                        <p class="text-gray-400 text-sm">Perfect for solo adventurers</p>
+                    </div>
+                    <div class="mb-8">
+                        <span class="text-gray-400 text-sm">Starting from</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-outfit font-bold text-4xl price-amount">$999</span>
+                            <span class="text-gray-400 text-sm">/trip</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1 mb-8">
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>3-5 Days Accommodation</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Airport Transfers</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Daily Breakfast</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Standard Travel Insurance</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Group City Tours</span>
+                        </div>
+                        <div class="pricing-feature not-included">
+                            <i class="fas fa-times-circle"></i>
+                            <span>Private Guide</span>
+                        </div>
+                        <div class="pricing-feature not-included">
+                            <i class="fas fa-times-circle"></i>
+                            <span>Spa & Wellness</span>
+                        </div>
+                        <div class="pricing-feature not-included">
+                            <i class="fas fa-times-circle"></i>
+                            <span>Business Class Flights</span>
+                        </div>
+                    </div>
+                    <button class="w-full py-3 rounded-full border border-white/20 text-white font-semibold text-sm hover:bg-white/5 transition-all duration-300 hover:border-neon-blue/50">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Voyager Plan (Popular) -->
+                <div class="pricing-card popular rounded-2xl p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="mb-6">
+                        <h3 class="font-outfit font-bold text-xl text-white mb-2">Voyager</h3>
+                        <p class="text-gray-400 text-sm">Our most popular choice</p>
+                    </div>
+                    <div class="mb-8">
+                        <span class="text-gray-400 text-sm">Starting from</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-outfit font-bold text-4xl price-amount">$2,499</span>
+                            <span class="text-gray-400 text-sm">/trip</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1 mb-8">
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>7-10 Days Accommodation</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Private Airport Transfers</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>All-Inclusive Meals</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Premium Travel Insurance</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Private Local Guide</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>2 Spa Treatments</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Photography Session</span>
+                        </div>
+                        <div class="pricing-feature not-included">
+                            <i class="fas fa-times-circle"></i>
+                            <span>Business Class Flights</span>
+                        </div>
+                    </div>
+                    <button class="w-full btn-primary py-3 rounded-full text-white font-semibold text-sm">
+                        Choose Voyager
+                    </button>
+                </div>
+
+                <!-- Elite Plan -->
+                <div class="pricing-card rounded-2xl p-8 reveal" style="transition-delay: 0.2s;">
+                    <div class="mb-6">
+                        <h3 class="font-outfit font-bold text-xl text-white mb-2">Elite</h3>
+                        <p class="text-gray-400 text-sm">The ultimate luxury experience</p>
+                    </div>
+                    <div class="mb-8">
+                        <span class="text-gray-400 text-sm">Starting from</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-outfit font-bold text-4xl price-amount">$5,999</span>
+                            <span class="text-gray-400 text-sm">/trip</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1 mb-8">
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>10-14 Days Luxury Stay</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Private Jet / Business Class</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>All-Inclusive Gourmet Dining</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>VIP Travel Insurance</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Personal Concierge 24/7</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Unlimited Spa & Wellness</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Private Yacht / Helicopter</span>
+                        </div>
+                        <div class="pricing-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Professional Film Crew</span>
+                        </div>
+                    </div>
+                    <button class="w-full py-3 rounded-full border border-neon-blue/50 text-neon-blue font-semibold text-sm hover:bg-neon-blue/10 transition-all duration-300">
+                        Go Elite
+                    </button>
+                </div>
+            </div>
+
+            <!-- Money-Back Guarantee -->
+            <div class="mt-16 text-center reveal">
+                <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white/5 border border-white/10">
+                    <i class="fas fa-shield-alt text-neon-blue text-xl"></i>
+                    <div class="text-left">
+                        <p class="text-white font-semibold text-sm">100% Money-Back Guarantee</p>
+                        <p class="text-gray-400 text-xs">Not satisfied? Full refund within 48 hours of booking.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Reviews Section (Expanded) -->
+    <section id="reviews" class="relative py-24 sm:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-neon-pink/10 border border-neon-pink/20 text-neon-pink text-sm font-semibold mb-4">
+                    Traveler Stories
+                </span>
+                <h2 class="font-outfit font-bold text-4xl sm:text-5xl md:text-6xl mb-6">
+                    What Our <span class="text-gradient">Travelers Say</span>
+                </h2>
+                <p class="max-w-2xl mx-auto text-gray-400 text-lg">
+                    Real stories from real travelers who experienced the Voyage Elite difference.
+                </p>
+            </div>
+
+            <!-- Featured Reviews Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <div class="testimonial-card rounded-2xl p-8 reveal">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                        "Voyage Elite planned our honeymoon to the Maldives and it was absolutely magical. Every detail was perfect — from the overwater villa to the private candlelit dinner on the beach. The personal concierge even arranged a surprise fireworks display!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah" class="w-12 h-12 rounded-full object-cover border-2 border-neon-blue/30">
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Sarah Mitchell</h4>
+                            <p class="text-gray-500 text-xs">Traveled to Maldives • Voyager Plan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card rounded-2xl p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                        "The Japan trip exceeded all expectations. Our guide Hiro was incredible — he took us to hidden ramen spots and taught us about tea ceremony traditions. The photography session at Fushimi Inari at sunrise was the highlight of our year."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James" class="w-12 h-12 rounded-full object-cover border-2 border-neon-purple/30">
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">James Rodriguez</h4>
+                            <p class="text-gray-500 text-xs">Traveled to Japan • Voyager Plan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card rounded-2xl p-8 reveal" style="transition-delay: 0.2s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star-half-alt star-filled text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                        "I've traveled with many agencies, but Voyage Elite stands out. Their 24/7 support saved our Swiss Alps trip when our train was delayed — they rearranged everything seamlessly within 20 minutes. That's true premium service."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Emma" class="w-12 h-12 rounded-full object-cover border-2 border-neon-pink/30">
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Emma Thompson</h4>
+                            <p class="text-gray-500 text-xs">Traveled to Switzerland • Elite Plan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Reviews Row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="testimonial-card rounded-2xl p-8 reveal">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                        "As a family of five, traveling can be stressful. Voyage Elite made our Bali trip effortless — the kids club kept our children entertained while my husband and I enjoyed the spa. The private villa with a pool was a game-changer. Worth every penny of the Elite plan!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Michael" class="w-12 h-12 rounded-full object-cover border-2 border-neon-blue/30">
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Michael Chen</h4>
+                            <p class="text-gray-500 text-xs">Traveled to Bali • Elite Plan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card rounded-2xl p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                        <i class="fas fa-star star-filled text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                        "I'm a solo traveler on a budget but wanted quality. The Explorer plan to Greece was incredible — met amazing people on the group tours, stayed in a beautiful boutique hotel in Santorini, and the breakfast views were unreal. Already booking my next trip to Dubai!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Priya" class="w-12 h-12 rounded-full object-cover border-2 border-neon-purple/30">
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">Priya Sharma</h4>
+                            <p class="text-gray-500 text-xs">Traveled to Greece • Explorer Plan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+                <div class="bg-white/[0.02] border border-white/[0.06] rounded-xl p-6 text-center">
+                    <div class="font-outfit font-bold text-3xl text-white mb-1">50K+</div>
+                    <div class="text-gray-400 text-xs">Happy Travelers</div>
+                </div>
+                <div class="bg-white/[0.02] border border-white/[0.06] rounded-xl p-6 text-center">
+                    <div class="font-outfit font-bold text-3xl text-white mb-1">4.9</div>
+                    <div class="text-gray-400 text-xs">Average Rating</div>
+                </div>
+                <div class="bg-white/[0.02] border border-white/[0.06] rounded-xl p-6 text-center">
+                    <div class="font-outfit font-bold text-3xl text-white mb-1">98%</div>
+                    <div class="text-gray-400 text-xs">Would Recommend</div>
+                </div>
+                <div class="bg-white/[0.02] border border-white/[0.06] rounded-xl p-6 text-center">
+                    <div class="font-outfit font-bold text-3xl text-white mb-1">12K+</div>
+                    <div class="text-gray-400 text-xs">5-Star Reviews</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter CTA Section -->
+    <section class="relative py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative rounded-3xl overflow-hidden reveal">
+                <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&q=80" alt="Travel" class="w-full h-80 sm:h-96 object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-midnight/95 via-midnight/85 to-transparent"></div>
+                <div class="absolute inset-0 flex items-center p-8 sm:p-16">
+                    <div class="max-w-lg">
+                        <h3 class="font-outfit font-bold text-3xl sm:text-4xl text-white mb-4">
+                            Ready for Your Next <span class="text-gradient">Adventure?</span>
+                        </h3>
+                        <p class="text-gray-300 text-sm sm:text-base mb-6 leading-relaxed">
+                            Subscribe to our newsletter for exclusive deals, travel inspiration, and early access to limited-edition packages.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="email" id="newsletter-email" placeholder="Enter your email address" class="newsletter-input flex-1 px-5 py-3.5 rounded-full text-white text-sm placeholder-gray-500">
+                            <button id="newsletter-btn" class="btn-primary px-8 py-3.5 rounded-full text-sm font-bold text-white whitespace-nowrap">
+                                Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="relative pt-20 pb-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+                            <i class="fas fa-plane text-white text-lg"></i>
+                        </div>
+                        <span class="font-outfit font-bold text-2xl tracking-tight">
+                            Voyage<span class="text-gradient">Elite</span>
+                        </span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Crafting extraordinary travel experiences since 2015. We believe every journey should be as unique as the traveler.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="social-icon w-10 h-10 rounded-full flex items-center justify-center text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 rounded-full flex items-center justify-center text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 rounded-full flex items-center justify-center text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter text-sm"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 rounded-full flex items-center justify-center text-gray-400 hover:text-white">
+                            <i class="fab fa-youtube text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-outfit font-bold text-lg text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="footer-link text-gray-400 text-sm inline-block">Home</a></li>
+                        <li><a href="#destinations" class="footer-link text-gray-400 text-sm inline-block">Destinations</a></li>
+                        <li><a href="#facilities" class="footer-link text-gray-400 text-sm inline-block">Facilities</a></li>
+                        <li><a href="#pricing" class="footer-link text-gray-400 text-sm inline-block">Pricing</a></li>
+                        <li><a href="#reviews" class="footer-link text-gray-400 text-sm inline-block">Reviews</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-outfit font-bold text-lg text-white mb-6">Top Destinations</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="footer-link text-gray-400 text-sm inline-block">Bali, Indonesia</a></li>
+                        <li><a href="#" class="footer-link text-gray-400 text-sm inline-block">Swiss Alps</a></li>
+                        <li><a href="#" class="footer-link text-gray-400 text-sm inline-block">Tokyo, Japan</a></li>
+                        <li><a href="#" class="footer-link text-gray-400 text-sm inline-block">Santorini, Greece</a></li>
+                        <li><a href="#" class="footer-link text-gray-400 text-sm inline-block">Maldives</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-outfit font-bold text-lg text-white mb-6">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-neon-blue mt-1 text-sm"></i>
+                            <span class="text-gray-400 text-sm">123 Wanderlust Avenue, Suite 400<br>New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-neon-purple text-sm"></i>
+                            <span class="text-gray-400 text-sm">+1 (555) 234-5678</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-neon-pink text-sm"></i>
+                            <span class="text-gray-400 text-sm">hello@voyageelite.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-divider mb-8"></div>
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-gray-500 text-sm">
+                     Voyage Elite. All rights reserved.
+                </p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-500 text-sm hover:text-neon-blue transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 text-sm hover:text-neon-blue transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-500 text-sm hover:text-neon-blue transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navbar Glass Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav');
+            } else {
+                navbar.classList.remove('glass-nav');
+            }
+        });
+
+        // Mobile Menu
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileClose = document.getElementById('mobile-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.remove('hidden');
+            setTimeout(() => mobileOverlay.classList.add('opacity-100'), 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.remove('opacity-100');
+            setTimeout(() => mobileOverlay.classList.add('hidden'), 300);
+            document.body.style.overflow = '';
+        }
+
+        mobileToggle.addEventListener('click', openMobileMenu);
+        mobileClose.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Hero Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'hero-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particle.style.width = (2 + Math.random() * 4) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Toast Notification System
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Book Now Buttons
+        document.querySelectorAll('.book-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                showToast('Booking inquiry sent! Our team will contact you shortly.');
+            });
+        });
+
+        // Pricing Buttons
+        document.querySelectorAll('.pricing-card button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const planName = this.closest('.pricing-card').querySelector('h3').textContent;
+                showToast(`${planName} plan selected! Redirecting to checkout...`);
+            });
+        });
+
+        // Card Click
+        document.querySelectorAll('.travel-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => { this.style.transform = ''; }, 150);
+            });
+        });
+
+        // Newsletter
+        document.getElementById('newsletter-btn').addEventListener('click', function() {
+            const input = document.getElementById('newsletter-email');
+            if (input && input.value && input.value.includes('@')) {
+                showToast('Welcome aboard! Check your inbox for exclusive deals.');
+                input.value = '';
+            } else {
+                showToast('Please enter a valid email address.');
+            }
+        });
+    </script>
+</body>
+</html>
